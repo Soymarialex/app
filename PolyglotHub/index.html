@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FF79AC" />
+  <title>Polyglot Hub — Tu Estudio Comparativo</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Polyglot Hub">
+
+  <!-- Google Fonts: Fredoka y Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            flamingo: '#FF79AC',
+            'flamingo-light': '#FFB3D1',
+            'flamingo-soft': '#FFEBF2',
+            mint: '#2EC4B6',
+            'mint-soft': '#E6F9F7',
+            sun: '#FF9F1C',
+            'sun-soft': '#FFF4E0',
+            slavic: '#8B5CF6',
+            'slavic-soft': '#F3EFFE',
+            eerie: '#121118',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Quicksand', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 24px rgba(18, 17, 24, 0.06)',
+            nav: '0 -6px 24px rgba(18, 17, 24, 0.07)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: #121118;
+      background: linear-gradient(160deg, #FFEBF2 0%, #F7F5FF 50%, #E6F9F7 100%);
+      min-height: 100dvh;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Contenedor tipo app móvil centrado en pantallas grandes */
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: #FFFBFD;
+      position: relative;
+      box-shadow: 0 0 40px rgba(18, 17, 24, 0.08);
+      padding-bottom: 88px;
+    }
+
+    /* Scrollbar sutil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animación de escáner OCR */
+    @keyframes scanLine {
+      0% { top: 8%; opacity: 0.9; }
+      50% { top: 88%; opacity: 1; }
+      100% { top: 8%; opacity: 0.9; }
+    }
+    .scanner-line {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #2EC4B6, #FF79AC, #2EC4B6, transparent);
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(46, 196, 182, 0.8);
+      animation: scanLine 1.8s ease-in-out infinite;
+    }
+
+    /* Flashcard 3D */
+    .flip-perspective {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Animación de entrada de vistas */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter {
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+      background: rgba(18, 17, 24, 0.45);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER SUPERIOR -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-flamingo-soft px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-flamingo to-flamingo-light flex items-center justify-center shadow-sm">
+          <!-- Icono libro/burbuja SVG -->
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold leading-tight text-eerie tracking-tight">Polyglot Hub</h1>
+          <p class="text-[11px] font-semibold text-gray-500">Estudio comparativo · 7 idiomas</p>
+        </div>
+      </div>
+
+      <button onclick="openAddModal()" class="px-3 py-1.5 rounded-full bg-flamingo-soft text-flamingo font-display text-sm font-semibold active:scale-95 transition">
+        + Nuevo
+      </button>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS -->
+    <main id="app-content" class="px-4 pt-4 pb-6"></main>
+
+    <!-- NAVEGACIÓN INFERIOR FIJA (5 PESTAÑAS) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-white/95 backdrop-blur-md border-t border-flamingo-soft shadow-nav px-2 py-2">
+      <div class="grid grid-cols-5 gap-1">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span class="text-[10px] font-bold mt-0.5">Inicio</span>
+        </button>
+
+        <button data-tab="bank" onclick="switchTab('bank')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+          </svg>
+          <span class="text-[10px] font-bold mt-0.5">Banco</span>
+        </button>
+
+        <button data-tab="scan" onclick="switchTab('scan')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <div class="w-9 h-9 -mt-4 rounded-2xl bg-gradient-to-br from-flamingo to-sun text-white flex items-center justify-center shadow-md border-2 border-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2l1.2-1.8A2 2 0 019.9 4h4.2a2 2 0 011.7 1.2L17 7h2a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+          </div>
+          <span class="text-[10px] font-bold mt-0.5">Escanear</span>
+        </button>
+
+        <button data-tab="review" onclick="switchTab('review')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+          <span class="text-[10px] font-bold mt-0.5">Repaso</span>
+        </button>
+
+        <button data-tab="settings" onclick="switchTab('settings')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span class="text-[10px] font-bold mt-0.5">Ajustes</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MODAL DE DETALLE / COMPARATIVA -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-[480px] max-h-[90dvh] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col view-enter">
+        <div id="detail-modal-body" class="overflow-y-auto p-5 no-scrollbar"></div>
+      </div>
+    </div>
+
+    <!-- MODAL AGREGAR / EDITAR CONCEPTO -->
+    <div id="form-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-[480px] max-h-[92dvh] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col view-enter">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-flamingo-soft/50">
+          <h3 id="form-modal-title" class="font-display font-bold text-lg text-eerie">Nuevo concepto</h3>
+          <button onclick="closeFormModal()" class="w-8 h-8 rounded-full bg-white text-gray-500 flex items-center justify-center shadow-sm">✕</button>
+        </div>
+        <div id="form-modal-body" class="overflow-y-auto p-5 no-scrollbar"></div>
+      </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIONES (sin alert ni confirm) -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] max-w-[90%] px-4 py-2.5 rounded-2xl bg-eerie text-white text-sm font-semibold shadow-xl flex items-center gap-2"></div>
+
+    <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-[70] modal-backdrop flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-[340px] rounded-3xl p-5 shadow-2xl view-enter">
+        <h4 id="confirm-title" class="font-display font-bold text-lg text-eerie mb-1.5">¿Confirmar acción?</h4>
+        <p id="confirm-message" class="text-sm text-gray-600 mb-5"></p>
+        <div class="flex gap-2">
+          <button onclick="closeConfirm()" class="flex-1 py-2.5 rounded-2xl bg-gray-100 text-gray-700 font-bold text-sm">Cancelar</button>
+          <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-2xl bg-flamingo text-white font-bold text-sm">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       CONFIGURACIÓN DE IDIOMAS Y FAMILIAS LINGÜÍSTICAS
+    ============================================================ */
+    const STORAGE_KEY = 'polyglot_hub_data_v1';
+    const PREFS_KEY = 'polyglot_hub_prefs_v1';
+    const BACKUP_KEY = 'polyglot_hub_dirty_v1';
+
+    const FAMILIES = {
+      slavic: {
+        id: 'slavic',
+        name: 'Familia Eslava',
+        short: 'Eslava',
+        color: '#8B5CF6',
+        bgClass: 'bg-slavic-soft',
+        textClass: 'text-slavic',
+        borderClass: 'border-slavic/30',
+        badgeClass: 'bg-slavic-soft text-slavic'
+      },
+      romance: {
+        id: 'romance',
+        name: 'Familia Romance',
+        short: 'Romance',
+        color: '#2EC4B6',
+        bgClass: 'bg-mint-soft',
+        textClass: 'text-mint',
+        borderClass: 'border-mint/30',
+        badgeClass: 'bg-mint-soft text-mint'
+      },
+      germanic: {
+        id: 'germanic',
+        name: 'Familia Germánica',
+        short: 'Germánica',
+        color: '#FF9F1C',
+        bgClass: 'bg-sun-soft',
+        textClass: 'text-sun',
+        borderClass: 'border-sun/30',
+        badgeClass: 'bg-sun-soft text-sun'
+      }
+    };
+
+    const LANGUAGES = {
+      sr: { code: 'sr', name: 'Serbio', flag: '🇷🇸', family: 'slavic', hasDualScript: true },
+      ru: { code: 'ru', name: 'Ruso', flag: '🇷🇺', family: 'slavic', hasTranslit: true },
+      it: { code: 'it', name: 'Italiano', flag: '🇮🇹', family: 'romance' },
+      fr: { code: 'fr', name: 'Francés', flag: '🇫🇷', family: 'romance' },
+      pt: { code: 'pt', name: 'Portugués', flag: '🇵🇹', family: 'romance' },
+      en: { code: 'en', name: 'Inglés', flag: '🇬🇧', family: 'germanic' },
+      de: { code: 'de', name: 'Alemán', flag: '🇩🇪', family: 'germanic' }
+    };
+
+    const LANG_ORDER = ['sr', 'ru', 'it', 'fr', 'pt', 'en', 'de'];
+
+    const CATEGORIES = {
+      vocab: { id: 'vocab', label: 'Vocabulario', icon: '📘' },
+      verb: { id: 'verb', label: 'Verbos', icon: '⚡' },
+      phrase: { id: 'phrase', label: 'Frases', icon: '💬' },
+      rule: { id: 'rule', label: 'Reglas', icon: '📌' }
+    };
+
+    /* ============================================================
+       DATOS INICIALES PRECARGADOS (5 conceptos ricos)
+    ============================================================ */
+    const DEFAULT_CONCEPTS = [
+      {
+        id: 'c-eat-01',
+        type: 'verb',
+        meaning: 'Comer',
+        tags: ['comida', 'verbos esenciales'],
+        note: 'En las lenguas eslavas observa el par de aspecto: imperfectivo (acción en proceso) vs. perfectivo (acción terminada).',
+        falseFriend: '',
+        entries: {
+          sr: {
+            text: 'jesti / pojesti',
+            cyrillic: 'јести / појести',
+            example: 'Ja jedem jabuku svako jutro.',
+            aspect: 'Imperfectivo: jesti · Perfectivo: pojesti',
+            conjugation: {
+              present: 'jedem, jedeš, jede, jedemo, jedete, jedu',
+              past: 'jeo/jela sam, jeo/jela si, jeo/jela je...',
+              future: 'ću jesti, ćeš jesti, će jesti...'
+            }
+          },
+          ru: {
+            text: 'есть / съесть',
+            translit: 'yest’ / syest’',
+            example: 'Я ем яблоко каждое утро.',
+            aspect: 'Imperfectivo: есть · Perfectivo: съесть',
+            conjugation: {
+              present: 'ем, ешь, ест, едим, едите, едят',
+              past: 'ел/ела, ели',
+              future: 'буду есть (imp.) / съем (perf.)'
+            }
+          },
+          it: {
+            text: 'mangiare',
+            example: 'Mangio una mela ogni mattina.',
+            conjugation: {
+              present: 'mangio, mangi, mangia, mangiamo, mangiate, mangiano',
+              past: 'ho mangiato, hai mangiato, ha mangiato...',
+              future: 'mangerò, mangerai, mangerà...'
+            }
+          },
+          fr: {
+            text: 'manger',
+            example: 'Je mange une pomme chaque matin.',
+            conjugation: {
+              present: 'je mange, tu manges, il mange, nous mangeons, vous mangez, ils mangent',
+              past: "j'ai mangé, tu as mangé, il a mangé...",
+              future: 'je mangerai, tu mangeras, il mangera...'
+            }
+          },
+          pt: {
+            text: 'comer',
+            example: 'Eu como uma maçã toda manhã.',
+            conjugation: {
+              present: 'como, comes, come, comemos, comem',
+              past: 'comi, comeu, comemos, comeram',
+              future: 'vou comer / comerei'
+            }
+          },
+          en: {
+            text: 'to eat',
+            example: 'I eat an apple every morning.',
+            conjugation: {
+              present: 'eat / eats',
+              past: 'ate (participle: eaten)',
+              future: 'will eat'
+            }
+          },
+          de: {
+            text: 'essen',
+            example: 'Ich esse jeden Morgen einen Apfel.',
+            conjugation: {
+              present: 'esse, isst, isst, essen, esst, essen',
+              past: 'aß (Perfekt: habe gegessen)',
+              future: 'werde essen'
+            }
+          }
+        },
+        createdAt: Date.now() - 86400000 * 4
+      },
+      {
+        id: 'c-pharmacy-02',
+        type: 'phrase',
+        meaning: '¿Dónde está la farmacia más cercana?',
+        tags: ['viajes', 'emergencias', 'ciudad'],
+        note: 'Fíjate en la raíz común "blizu / близ-" (cerca) en la familia eslava y "pharmacie / farmacia / farmácia" en la romance.',
+        falseFriend: '',
+        entries: {
+          sr: {
+            text: 'Gde je najbliža apoteka?',
+            cyrillic: 'Где је најближа апотека?',
+            example: 'Izvinite, gde je najbliža apoteka?'
+          },
+          ru: {
+            text: 'Где ближайшая аптека?',
+            translit: 'Gde blizhayshaya apteka?',
+            example: 'Извините, где ближайшая аптека?'
+          },
+          it: {
+            text: "Dov'è la farmacia più vicina?",
+            example: "Scusi, dov'è la farmacia più vicina?"
+          },
+          fr: {
+            text: 'Où est la pharmacie la plus proche ?',
+            example: 'Excusez-moi, où est la pharmacie la plus proche ?'
+          },
+          pt: {
+            text: 'Onde fica a farmácia mais próxima?',
+            example: 'Com licença, onde fica a farmácia mais próxima?'
+          },
+          en: {
+            text: 'Where is the nearest pharmacy?',
+            example: 'Excuse me, where is the nearest pharmacy?'
+          },
+          de: {
+            text: 'Wo ist die nächste Apotheke?',
+            example: 'Entschuldigung, wo ist die nächste Apotheke?'
+          }
+        },
+        createdAt: Date.now() - 86400000 * 3
+      },
+      {
+        id: 'c-false-friend-03',
+        type: 'vocab',
+        meaning: 'Avergonzada / Incómoda (no "embarazada")',
+        tags: ['falso amigo', 'emociones'],
+        note: 'Para decir "embarazada" (gestando) en inglés es "pregnant", en italiano "incinta", en francés "enceinte" y en alemán "schwanger".',
+        falseFriend: '⚠️ ¡Cuidado! En inglés "embarrassed" NO significa embarazada, sino avergonzada o apenada.',
+        entries: {
+          sr: {
+            text: 'posramljena / neprijatno joj je',
+            cyrillic: 'посрамљена / непријатно јој је',
+            example: 'Bila je posramljena zbog greške.'
+          },
+          ru: {
+            text: 'смущённая',
+            translit: 'smushchyonnaya',
+            example: 'Она была смущена.'
+          },
+          it: {
+            text: 'imbarazzata',
+            example: 'Ero molto imbarazzata ieri.'
+          },
+          fr: {
+            text: 'embarrassée / gênée',
+            example: 'Je suis vraiment gênée.'
+          },
+          pt: {
+            text: 'envergonhada / constrangida',
+            example: 'Fiquei envergonhada com isso.'
+          },
+          en: {
+            text: 'embarrassed',
+            example: 'I felt so embarrassed during the meeting.'
+          },
+          de: {
+            text: 'verlegen / peinlich berührt',
+            example: 'Das war mir wirklich peinlich.'
+          }
+        },
+        createdAt: Date.now() - 86400000 * 2
+      },
+      {
+        id: 'c-rule-sr-04',
+        type: 'rule',
+        meaning: 'Superlativos en serbio: prefijo naj-',
+        tags: ['gramática', 'captura instagram'],
+        note: 'Para formar el superlativo en serbio solo antepones "naj-" al comparativo. Ej: blizu (cerca) → bliže → najbliža (la más cercana). ¡Súper regular!',
+        falseFriend: '',
+        entries: {
+          sr: {
+            text: 'naj- + comparativo (najlepši, najbolji, najbliži)',
+            cyrillic: 'нај- + компаратив (најлепши, најбољи, најближи)',
+            example: 'Ovo je najbolji film! / Ово је најбољи филм!'
+          },
+          ru: {
+            text: 'самый + adjetivo (самый лучший)',
+            translit: 'samyy + adjetivo (samyy luchshiy)',
+            example: 'Это самый лучший фильм!'
+          },
+          en: {
+            text: 'the + -est / the most + adjective',
+            example: 'This is the best movie!'
+          }
+        },
+        createdAt: Date.now() - 86400000
+      },
+      {
+        id: 'c-friend-05',
+        type: 'vocab',
+        meaning: 'El amigo / la amistad',
+        tags: ['personas', 'raíces'],
+        note: 'Observa las raíces por familia: Eslava (drug / друг), Romance (amico / ami / amigo), Germánica (friend / Freund).',
+        falseFriend: '',
+        entries: {
+          sr: {
+            text: 'prijatelj / drug',
+            cyrillic: 'пријатељ / друг',
+            example: 'On je moj najbolji prijatelj.'
+          },
+          ru: {
+            text: 'друг / подруга',
+            translit: 'drug / podruga',
+            example: 'Он мой лучший друг.'
+          },
+          it: {
+            text: "l'amico / l'amica",
+            example: 'Lui è il mio migliore amico.'
+          },
+          fr: {
+            text: "l'ami / l'amie",
+            example: "C'est mon meilleur ami."
+          },
+          pt: {
+            text: 'o amigo / a amiga',
+            example: 'Ele é meu melhor amigo.'
+          },
+          en: {
+            text: 'friend',
+            example: 'He is my best friend.'
+          },
+          de: {
+            text: 'der Freund / die Freundin',
+            example: 'Er ist mein bester Freund.'
+          }
+        },
+        createdAt: Date.now() - 3600000 * 5
+      }
+    ];
+
+    const DEFAULT_PREFS = {
+      visibleLanguages: { sr: true, ru: true, it: true, fr: true, pt: true, en: true, de: true },
+      showRussianTranslit: true
+    };
+
+    /* ============================================================
+       ESTADO GLOBAL
+    ============================================================ */
+    let state = {
+      concepts: [],
+      prefs: {},
+      dirtySinceBackup: false,
+      activeTab: 'home',
+      // Filtros del banco
+      bankSearch: '',
+      bankTypeFilter: 'all',
+      bankFamilyFilter: 'all',
+      // Estado del modal de detalle
+      selectedConceptId: null,
+      detailPrimaryLang: 'sr',
+      srScript: 'latin', // 'latin' | 'cyrillic'
+      // Estado de escaneo OCR
+      scanPreviewUrl: null,
+      scanExtracting: false,
+      scanDraft: null,
+      // Estado de repaso
+      reviewMode: 'flashcards', // 'flashcards' | 'builder'
+      reviewLang: 'sr',
+      reviewScript: 'latin',
+      flashIndex: 0,
+      flashFlipped: false,
+      builderIndex: 0,
+      builderSelected: [],
+      builderPool: [],
+      builderResult: null // 'ok' | 'err' | null
+    };
+
+    let confirmCallback = null;
+
+    /* ============================================================
+       PERSISTENCIA LOCALSTORAGE
+    ============================================================ */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        state.concepts = raw ? JSON.parse(raw) : structuredClone(DEFAULT_CONCEPTS);
+      } catch (e) {
+        state.concepts = structuredClone(DEFAULT_CONCEPTS);
+      }
+
+      try {
+        const rawPrefs = localStorage.getItem(PREFS_KEY);
+        state.prefs = rawPrefs ? { ...DEFAULT_PREFS, ...JSON.parse(rawPrefs) } : structuredClone(DEFAULT_PREFS);
+      } catch (e) {
+        state.prefs = structuredClone(DEFAULT_PREFS);
+      }
+
+      state.dirtySinceBackup = localStorage.getItem(BACKUP_KEY) === 'true';
+    }
+
+    function saveConcepts(markDirty = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.concepts));
+      if (markDirty) {
+        state.dirtySinceBackup = true;
+        localStorage.setItem(BACKUP_KEY, 'true');
+      }
+    }
+
+    function savePrefs() {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(state.prefs));
+    }
+
+    /* ============================================================
+       UTILIDADES UI (Toast & Confirmación)
+    ============================================================ */
+    function showToast(msg, type = 'dark') {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = `fixed top-16 left-1/2 -translate-x-1/2 z-[60] max-w-[92%] px-4 py-2.5 rounded-2xl text-sm font-bold shadow-xl flex items-center gap-2 transition ${
+        type === 'success' ? 'bg-mint text-white' :
+        type === 'warn' ? 'bg-sun text-white' :
+        'bg-eerie text-white'
+      }`;
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        if (confirmCallback) confirmCallback();
+        closeConfirm();
+      };
+    }
+
+    function closeConfirm() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getActiveLanguages() {
+      return LANG_ORDER.filter(code => state.prefs.visibleLanguages[code] !== false);
+    }
+
+    /* ============================================================
+       NAVEGACIÓN
+    ============================================================ */
+    function switchTab(tab) {
+      state.activeTab = tab;
+      updateNavUI();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavUI() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle('text-flamingo', isActive);
+        btn.classList.toggle('bg-flamingo-soft/60', isActive && btn.dataset.tab !== 'scan');
+        btn.classList.toggle('text-gray-400', !isActive);
+      });
+    }
+
+    function render() {
+      const container = document.getElementById('app-content');
+      if (state.activeTab === 'home') container.innerHTML = renderHome();
+      else if (state.activeTab === 'bank') container.innerHTML = renderBank();
+      else if (state.activeTab === 'scan') container.innerHTML = renderScan();
+      else if (state.activeTab === 'review') container.innerHTML = renderReview();
+      else if (state.activeTab === 'settings') container.innerHTML = renderSettings();
+    }
+
+    /* ============================================================
+       1. VISTA: INICIO / HOY
+    ============================================================ */
+    function renderHome() {
+      const total = state.concepts.length;
+      const verbs = state.concepts.filter(c => c.type === 'verb').length;
+      const phrases = state.concepts.filter(c => c.type === 'phrase').length;
+      const rules = state.concepts.filter(c => c.type === 'rule').length;
+      const featured = state.concepts[1] || state.concepts[0];
+      const recent = [...state.concepts].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 3);
+
+      return `
+        <div class="space-y-5 view-enter">
+          <!-- Saludo -->
+          <section class="rounded-3xl bg-gradient-to-br from-flamingo via-[#FF8EB8] to-flamingo-light p-5 text-white shadow-soft relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/15"></div>
+            <div class="absolute right-8 -bottom-8 w-20 h-20 rounded-full bg-white/10"></div>
+            <p class="text-xs font-bold uppercase tracking-wider text-white/90">Tu espacio políglota</p>
+            <h2 class="font-display text-2xl font-bold mt-1">¡Hola, María! ✨</h2>
+            <p class="text-sm text-white/95 mt-1 font-medium">Aprende comparando raíces, conjugaciones y frases entre tus 7 idiomas.</p>
+          </section>
+
+          <!-- Recordatorio de respaldo JSON -->
+          ${state.dirtySinceBackup ? `
+            <div class="rounded-2xl bg-sun-soft border border-sun/30 px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-lg">💾</span>
+                <p class="text-xs font-bold text-eerie leading-snug">Tienes cambios sin exportar en tu respaldo JSON.</p>
+              </div>
+              <button onclick="exportBackup()" class="shrink-0 px-3 py-1.5 rounded-xl bg-sun text-white text-xs font-bold active:scale-95 transition">
+                Exportar
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Dos botones principales -->
+          <section class="grid grid-cols-2 gap-3">
+            <button onclick="openAddModal()" class="p-4 rounded-3xl bg-white border-2 border-flamingo-soft shadow-soft flex flex-col items-start gap-2 active:scale-[0.98] transition text-left">
+              <div class="w-10 h-10 rounded-2xl bg-flamingo-soft text-flamingo flex items-center justify-center text-xl font-bold">+</div>
+              <div>
+                <p class="font-display font-bold text-sm text-eerie">Agregar manual</p>
+                <p class="text-[11px] text-gray-500 font-semibold">Palabra, verbo o regla</p>
+              </div>
+            </button>
+
+            <button onclick="switchTab('scan')" class="p-4 rounded-3xl bg-white border-2 border-mint-soft shadow-soft flex flex-col items-start gap-2 active:scale-[0.98] transition text-left">
+              <div class="w-10 h-10 rounded-2xl bg-mint-soft text-mint flex items-center justify-center text-xl">📸</div>
+              <div>
+                <p class="font-display font-bold text-sm text-eerie">Escanear captura</p>
+                <p class="text-[11px] text-gray-500 font-semibold">Duolingo o Instagram</p>
+              </div>
+            </button>
+          </section>
+
+          <!-- Contadores rápidos -->
+          <section class="grid grid-cols-4 gap-2">
+            <div class="bg-white rounded-2xl p-3 text-center shadow-soft border border-gray-100">
+              <p class="font-display text-xl font-bold text-flamingo">${total}</p>
+              <p class="text-[10px] font-bold text-gray-500 mt-0.5">Conceptos</p>
+            </div>
+            <div class="bg-white rounded-2xl p-3 text-center shadow-soft border border-gray-100">
+              <p class="font-display text-xl font-bold text-slavic">${verbs}</p>
+              <p class="text-[10px] font-bold text-gray-500 mt-0.5">Verbos</p>
+            </div>
+            <div class="bg-white rounded-2xl p-3 text-center shadow-soft border border-gray-100">
+              <p class="font-display text-xl font-bold text-mint">${phrases}</p>
+              <p class="text-[10px] font-bold text-gray-500 mt-0.5">Frases</p>
+            </div>
+            <div class="bg-white rounded-2xl p-3 text-center shadow-soft border border-gray-100">
+              <p class="font-display text-xl font-bold text-sun">${rules}</p>
+              <p class="text-[10px] font-bold text-gray-500 mt-0.5">Reglas</p>
+            </div>
+          </section>
+
+          <!-- Concepto del día -->
+          ${featured ? `
+            <section>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display font-bold text-base text-eerie">🌟 Concepto del día</h3>
+                <button onclick="openDetail('${featured.id}')" class="text-xs font-bold text-flamingo">Ver comparativa →</button>
+              </div>
+              <div onclick="openDetail('${featured.id}')" class="cursor-pointer bg-white rounded-3xl p-4 shadow-soft border border-flamingo-soft active:scale-[0.99] transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-mint-soft text-mint text-[11px] font-bold">
+                    ${CATEGORIES[featured.type]?.icon || '📘'} ${CATEGORIES[featured.type]?.label || 'Concepto'}
+                  </span>
+                  <span class="text-[11px] font-bold text-gray-400">${Object.keys(featured.entries || {}).length}/7 idiomas</span>
+                </div>
+                <p class="font-display font-bold text-lg text-eerie">${escapeHtml(featured.meaning)}</p>
+                <div class="mt-3 space-y-1.5 text-xs">
+                  ${featured.entries.sr ? `<p class="font-semibold text-gray-700">🇷🇸 <span class="text-slavic">${escapeHtml(featured.entries.sr.text)}</span></p>` : ''}
+                  ${featured.entries.it ? `<p class="font-semibold text-gray-700">🇮🇹 <span class="text-mint">${escapeHtml(featured.entries.it.text)}</span></p>` : ''}
+                  ${featured.entries.de ? `<p class="font-semibold text-gray-700">🇩🇪 <span class="text-sun">${escapeHtml(featured.entries.de.text)}</span></p>` : ''}
+                </div>
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- Últimos agregados -->
+          <section>
+            <h3 class="font-display font-bold text-base text-eerie mb-2">🕒 Últimos agregados</h3>
+            <div class="space-y-2.5">
+              ${recent.map(c => `
+                <div onclick="openDetail('${c.id}')" class="cursor-pointer bg-white rounded-2xl p-3.5 shadow-soft border border-gray-100 flex items-center justify-between gap-3 active:scale-[0.99] transition">
+                  <div class="min-w-0">
+                    <p class="font-display font-semibold text-sm text-eerie truncate">${escapeHtml(c.meaning)}</p>
+                    <p class="text-[11px] text-gray-500 font-semibold mt-0.5">
+                      ${CATEGORIES[c.type]?.icon || '📘'} ${CATEGORIES[c.type]?.label}
+                      ${c.falseFriend ? ' · ⚠️ Falso amigo' : ''}
+                    </p>
+                  </div>
+                  <div class="flex -space-x-1 shrink-0">
+                    ${Object.keys(c.entries || {}).slice(0, 4).map(code => `<span class="text-sm">${LANGUAGES[code]?.flag || ''}</span>`).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       2. VISTA: MI BANCO (EXPLORADOR)
+    ============================================================ */
+    function renderBank() {
+      const q = state.bankSearch.trim().toLowerCase();
+      const filtered = state.concepts.filter(c => {
+        const matchType = state.bankTypeFilter === 'all' || c.type === state.bankTypeFilter;
+        const matchFamily = state.bankFamilyFilter === 'all' ||
+          Object.keys(c.entries || {}).some(code => LANGUAGES[code]?.family === state.bankFamilyFilter);
+        const matchQuery = !q ||
+          c.meaning.toLowerCase().includes(q) ||
+          (c.note || '').toLowerCase().includes(q) ||
+          Object.values(c.entries || {}).some(e =>
+            (e.text || '').toLowerCase().includes(q) || (e.cyrillic || '').toLowerCase().includes(q)
+          );
+        return matchType && matchFamily && matchQuery;
+      });
+
+      const typeTabs = [
+        { id: 'all', label: 'Todos' },
+        { id: 'vocab', label: 'Vocabulario' },
+        { id: 'verb', label: 'Verbos' },
+        { id: 'phrase', label: 'Frases' },
+        { id: 'rule', label: 'Reglas' }
+      ];
+
+      return `
+        <div class="space-y-4 view-enter">
+          <!-- Buscador -->
+          <div class="relative">
+            <input
+              type="text"
+              value="${escapeHtml(state.bankSearch)}"
+              oninput="state.bankSearch = this.value; renderBankListOnly()"
+              placeholder="Buscar palabra, frase o significado..."
+              class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-flamingo-soft shadow-soft text-sm font-semibold focus:outline-none focus:border-flamingo"
+            />
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+          </div>
+
+          <!-- Tabs de categoría -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${typeTabs.map(t => `
+              <button
+                onclick="state.bankTypeFilter = '${t.id}'; render()"
+                class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+                  state.bankTypeFilter === t.id
+                    ? 'bg-flamingo text-white shadow-sm'
+                    : 'bg-white text-gray-600 border border-gray-200'
+                }"
+              >${t.label}</button>
+            `).join('')}
+          </div>
+
+          <!-- Filtro por familia lingüística -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="state.bankFamilyFilter='all'; render()" class="shrink-0 px-3 py-1 rounded-xl text-[11px] font-bold ${state.bankFamilyFilter==='all' ? 'bg-eerie text-white' : 'bg-gray-100 text-gray-600'}">Todas las familias</button>
+            ${Object.values(FAMILIES).map(f => `
+              <button onclick="state.bankFamilyFilter='${f.id}'; render()" class="shrink-0 px-3 py-1 rounded-xl text-[11px] font-bold ${state.bankFamilyFilter===f.id ? f.badgeClass + ' ring-2 ring-offset-1 ring-current' : 'bg-white text-gray-600 border border-gray-100'}">${f.short}</button>
+            `).join('')}
+          </div>
+
+          <!-- Lista de tarjetas -->
+          <div id="bank-list" class="space-y-3">
+            ${renderBankCards(filtered)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBankListOnly() {
+      const q = state.bankSearch.trim().toLowerCase();
+      const filtered = state.concepts.filter(c => {
+        const matchType = state.bankTypeFilter === 'all' || c.type === state.bankTypeFilter;
+        const matchFamily = state.bankFamilyFilter === 'all' ||
+          Object.keys(c.entries || {}).some(code => LANGUAGES[code]?.family === state.bankFamilyFilter);
+        const matchQuery = !q ||
+          c.meaning.toLowerCase().includes(q) ||
+          (c.note || '').toLowerCase().includes(q) ||
+          Object.values(c.entries || {}).some(e =>
+            (e.text || '').toLowerCase().includes(q) || (e.cyrillic || '').toLowerCase().includes(q)
+          );
+        return matchType && matchFamily && matchQuery;
+      });
+      const list = document.getElementById('bank-list');
+      if (list) list.innerHTML = renderBankCards(filtered);
+    }
+
+    function renderBankCards(items) {
+      if (!items.length) {
+        return `
+          <div class="bg-white rounded-3xl p-8 text-center shadow-soft border border-dashed border-flamingo-light">
+            <p class="text-3xl mb-2">🔍</p>
+            <p class="font-display font-bold text-eerie">No hay resultados</p>
+            <p class="text-xs text-gray-500 mt-1">Prueba cambiando el filtro o agrega un concepto nuevo.</p>
+          </div>
+        `;
+      }
+
+      const activeLangs = getActiveLanguages();
+      return items.map(c => `
+        <div onclick="openDetail('${c.id}')" class="cursor-pointer bg-white rounded-3xl p-4 shadow-soft border border-gray-100 active:scale-[0.99] transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-flamingo-soft text-flamingo text-[10px] font-bold mb-1.5">
+                ${CATEGORIES[c.type]?.icon || '📘'} ${CATEGORIES[c.type]?.label}
+              </span>
+              <h3 class="font-display font-bold text-base text-eerie leading-snug">${escapeHtml(c.meaning)}</h3>
+            </div>
+            ${c.falseFriend ? `<span class="shrink-0 px-2 py-1 rounded-xl bg-sun-soft text-sun text-[10px] font-bold">⚠️ Falso amigo</span>` : ''}
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            ${activeLangs.map(code => {
+              const lang = LANGUAGES[code];
+              const fam = FAMILIES[lang.family];
+              const hasIt = !!c.entries?.[code]?.text;
+              return `
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${hasIt ? fam.badgeClass : 'bg-gray-100 text-gray-400'}">
+                  ${lang.flag} ${lang.code.toUpperCase()}
+                </span>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ============================================================
+       MODAL DE DETALLE COMPARATIVO
+    ============================================================ */
+    function openDetail(id) {
+      const concept = state.concepts.find(c => c.id === id);
+      if (!concept) return;
+      state.selectedConceptId = id;
+      const available = Object.keys(concept.entries || {});
+      state.detailPrimaryLang = available.includes(state.detailPrimaryLang)
+        ? state.detailPrimaryLang
+        : (available[0] || 'sr');
+      renderDetailModal();
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetail() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      state.selectedConceptId = null;
+    }
+
+    function renderDetailModal() {
+      const c = state.concepts.find(x => x.id === state.selectedConceptId);
+      if (!c) return;
+      const primaryCode = state.detailPrimaryLang;
+      const primaryLang = LANGUAGES[primaryCode];
+      const primaryFam = FAMILIES[primaryLang.family];
+      const primaryEntry = c.entries?.[primaryCode];
+      const activeLangs = getActiveLanguages();
+
+      const body = document.getElementById('detail-modal-body');
+      body.innerHTML = `
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-flamingo-soft text-flamingo text-[11px] font-bold">
+              ${CATEGORIES[c.type]?.icon} ${CATEGORIES[c.type]?.label}
+            </span>
+            <h3 class="font-display font-bold text-xl text-eerie mt-1">${escapeHtml(c.meaning)}</h3>
+          </div>
+          <button onclick="closeDetail()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <!-- Selector de idioma principal -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3">
+          ${activeLangs.map(code => {
+            const lang = LANGUAGES[code];
+            const isSel = code === primaryCode;
+            return `
+              <button onclick="state.detailPrimaryLang='${code}'; renderDetailModal()" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition ${
+                isSel ? 'bg-eerie text-white' : 'bg-gray-100 text-gray-600'
+              }">${lang.flag} ${lang.name}</button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Tarjeta principal del idioma elegido -->
+        <div class="rounded-3xl p-4 ${primaryFam.bgClass} border ${primaryFam.borderClass} mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold ${primaryFam.textClass}">${primaryLang.flag} ${primaryLang.name} · ${primaryFam.short}</span>
+            ${primaryCode === 'sr' ? `
+              <button onclick="state.srScript = state.srScript === 'latin' ? 'cyrillic' : 'latin'; renderDetailModal()" class="px-2.5 py-1 rounded-full bg-white text-[10px] font-bold text-slavic shadow-sm">
+                ${state.srScript === 'latin' ? 'Ver Cirílico' : 'Ver Latino'}
+              </button>
+            ` : ''}
+          </div>
+
+          ${primaryEntry?.text ? `
+            <p class="font-display text-2xl font-bold text-eerie break-words">
+              ${primaryCode === 'sr' && state.srScript === 'cyrillic' && primaryEntry.cyrillic
+                ? escapeHtml(primaryEntry.cyrillic)
+                : escapeHtml(primaryEntry.text)}
+            </p>
+            ${primaryCode === 'sr' && primaryEntry.cyrillic ? `
+              <p class="text-xs font-semibold text-gray-600 mt-1">
+                ${state.srScript === 'latin' ? `Cirílico: ${escapeHtml(primaryEntry.cyrillic)}` : `Latino: ${escapeHtml(primaryEntry.text)}`}
+              </p>
+            ` : ''}
+            ${primaryCode === 'ru' && state.prefs.showRussianTranslit && primaryEntry.translit ? `
+              <p class="text-xs font-semibold text-gray-600 mt-1">${escapeHtml(primaryEntry.translit)}</p>
+            ` : ''}
+            ${primaryEntry.example ? `
+              <p class="text-xs font-semibold text-eerie/80 mt-2 bg-white/70 rounded-xl p-2.5">
+                💬 “${escapeHtml(primaryEntry.example)}”
+              </p>
+            ` : ''}
+            ${primaryEntry.aspect ? `
+              <p class="text-[11px] font-bold text-slavic mt-2">🔄 ${escapeHtml(primaryEntry.aspect)}</p>
+            ` : ''}
+          ` : `
+            <div class="py-2">
+              <p class="text-sm font-semibold text-gray-500">Pendiente de completar en ${primaryLang.name}.</p>
+              <button onclick="closeDetail(); openEditModal('${c.id}')" class="mt-2 px-3 py-1.5 rounded-xl bg-white text-xs font-bold text-eerie shadow-sm">Completar ahora</button>
+            </div>
+          `}
+
+          <!-- Tabla de conjugaciones si es verbo -->
+          ${c.type === 'verb' && primaryEntry?.conjugation ? `
+            <div class="mt-3 bg-white rounded-2xl p-3 space-y-2 text-xs">
+              <p class="font-display font-bold text-eerie">⚡ Conjugaciones</p>
+              ${primaryEntry.conjugation.present ? `<div><span class="font-bold text-flamingo">Presente:</span> <span class="text-gray-700 font-semibold">${escapeHtml(primaryEntry.conjugation.present)}</span></div>` : ''}
+              ${primaryEntry.conjugation.past ? `<div><span class="font-bold text-mint">Pasado:</span> <span class="text-gray-700 font-semibold">${escapeHtml(primaryEntry.conjugation.past)}</span></div>` : ''}
+              ${primaryEntry.conjugation.future ? `<div><span class="font-bold text-sun">Futuro:</span> <span class="text-gray-700 font-semibold">${escapeHtml(primaryEntry.conjugation.future)}</span></div>` : ''}
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Alerta de falso amigo -->
+        ${c.falseFriend ? `
+          <div class="rounded-2xl bg-sun-soft border border-sun/40 p-3.5 mb-4">
+            <p class="font-display font-bold text-xs text-sun uppercase tracking-wide mb-1">Alerta de falso amigo</p>
+            <p class="text-xs font-semibold text-eerie">${escapeHtml(c.falseFriend)}</p>
+          </div>
+        ` : ''}
+
+        <!-- Nota comparativa / gramatical -->
+        ${c.note ? `
+          <div class="rounded-2xl bg-gray-50 border border-gray-100 p-3.5 mb-4">
+            <p class="font-display font-bold text-xs text-gray-500 uppercase tracking-wide mb-1">📝 Nota comparativa / regla</p>
+            <p class="text-xs font-semibold text-gray-700 leading-relaxed">${escapeHtml(c.note)}</p>
+          </div>
+        ` : ''}
+
+        <!-- Acordeón: Ver en mis otros idiomas -->
+        <details open class="group rounded-3xl border border-gray-200 overflow-hidden mb-5">
+          <summary class="cursor-pointer list-none px-4 py-3 bg-gray-50 flex items-center justify-between font-display font-bold text-sm text-eerie">
+            <span>🌍 Ver en mis otros idiomas</span>
+            <span class="text-gray-400 group-open:rotate-180 transition">⌄</span>
+          </summary>
+          <div class="p-3 space-y-3 bg-white">
+            ${Object.values(FAMILIES).map(fam => {
+              const famLangs = activeLangs.filter(code => LANGUAGES[code].family === fam.id);
+              if (!famLangs.length) return '';
+              return `
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider ${fam.textClass} mb-1.5">${fam.name}</p>
+                  <div class="space-y-1.5">
+                    ${famLangs.map(code => {
+                      const lang = LANGUAGES[code];
+                      const entry = c.entries?.[code];
+                      return `
+                        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl ${entry?.text ? fam.bgClass : 'bg-gray-50'}">
+                          <div class="min-w-0">
+                            <p class="text-xs font-bold text-eerie truncate">
+                              ${lang.flag} ${entry?.text ? escapeHtml(entry.text) : '<span class="text-gray-400 font-semibold">Pendiente de completar</span>'}
+                            </p>
+                            ${code === 'sr' && entry?.cyrillic ? `<p class="text-[10px] text-gray-600 font-semibold">${escapeHtml(entry.cyrillic)}</p>` : ''}
+                            ${code === 'ru' && state.prefs.showRussianTranslit && entry?.translit ? `<p class="text-[10px] text-gray-600 font-semibold">${escapeHtml(entry.translit)}</p>` : ''}
+                          </div>
+                          ${!entry?.text ? `<button onclick="closeDetail(); openEditModal('${c.id}')" class="shrink-0 text-[10px] font-bold text-flamingo">Editar</button>` : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </details>
+
+        <!-- Acciones -->
+        <div class="flex gap-2">
+          <button onclick="closeDetail(); openEditModal('${c.id}')" class="flex-1 py-3 rounded-2xl bg-flamingo text-white font-display font-bold text-sm active:scale-95 transition">Editar concepto</button>
+          <button onclick="confirmDeleteConcept('${c.id}')" class="px-4 py-3 rounded-2xl bg-gray-100 text-red-500 font-bold text-sm active:scale-95 transition">🗑</button>
+        </div>
+      `;
+    }
+
+    function confirmDeleteConcept(id) {
+      openConfirm(
+        'Eliminar concepto',
+        'Esta acción quitará el concepto de tu banco local.',
+        () => {
+          state.concepts = state.concepts.filter(c => c.id !== id);
+          saveConcepts(true);
+          closeDetail();
+          render();
+          showToast('Concepto eliminado', 'warn');
+        }
+      );
+    }
+
+    /* ============================================================
+       MODAL AGREGAR / EDITAR MANUAL
+    ============================================================ */
+    function openAddModal() {
+      openFormModal(null);
+    }
+
+    function openEditModal(id) {
+      const c = state.concepts.find(x => x.id === id);
+      if (c) openFormModal(c);
+    }
+
+    function closeFormModal() {
+      document.getElementById('form-modal').classList.add('hidden');
+    }
+
+    function openFormModal(existing) {
+      const isEdit = !!existing;
+      document.getElementById('form-modal-title').textContent = isEdit ? 'Editar concepto' : 'Nuevo concepto';
+      const body = document.getElementById('form-modal-body');
+
+      const c = existing || {
+        type: 'vocab',
+        meaning: '',
+        note: '',
+        falseFriend: '',
+        entries: {}
+      };
+
+      body.innerHTML = `
+        <form onsubmit="handleSaveForm(event, '${isEdit ? c.id : ''}')" class="space-y-4">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">Tipo</label>
+              <select name="type" class="w-full px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold">
+                <option value="vocab" ${c.type==='vocab'?'selected':''}>📘 Vocabulario</option>
+                <option value="verb" ${c.type==='verb'?'selected':''}>⚡ Verbo</option>
+                <option value="phrase" ${c.type==='phrase'?'selected':''}>💬 Frase</option>
+                <option value="rule" ${c.type==='rule'?'selected':''}>📌 Regla / Tip</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">Significado (ES) *</label>
+              <input name="meaning" required value="${escapeHtml(c.meaning)}" placeholder="Ej. La biblioteca" class="w-full px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">📝 Nota comparativa / regla</label>
+            <textarea name="note" rows="2" placeholder="Observaciones, raíces o tips..." class="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold">${escapeHtml(c.note || '')}</textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-sun mb-1">⚠️ Alerta de falso amigo (opcional)</label>
+            <input name="falseFriend" value="${escapeHtml(c.falseFriend || '')}" placeholder="Ej. No confundir con..." class="w-full px-3 py-2 rounded-xl bg-sun-soft/60 border border-sun/30 text-sm font-semibold" />
+          </div>
+
+          <div class="border-t border-gray-100 pt-3 space-y-3">
+            <p class="font-display font-bold text-sm text-eerie">Equivalentes por idioma</p>
+            ${LANG_ORDER.map(code => {
+              const lang = LANGUAGES[code];
+              const fam = FAMILIES[lang.family];
+              const entry = c.entries?.[code] || {};
+              return `
+                <div class="p-3 rounded-2xl ${fam.bgClass}/60 border ${fam.borderClass} space-y-2">
+                  <p class="text-xs font-bold ${fam.textClass}">${lang.flag} ${lang.name}</p>
+                  <input name="lang_${code}_text" value="${escapeHtml(entry.text || '')}" placeholder="Palabra o frase en ${lang.name}" class="w-full px-3 py-2 rounded-xl bg-white border border-gray-200 text-xs font-semibold" />
+                  ${code === 'sr' ? `<input name="lang_sr_cyrillic" value="${escapeHtml(entry.cyrillic || '')}" placeholder="Escritura en cirílico (opcional)" class="w-full px-3 py-2 rounded-xl bg-white border border-gray-200 text-xs font-semibold" />` : ''}
+                  ${code === 'ru' ? `<input name="lang_ru_translit" value="${escapeHtml(entry.translit || '')}" placeholder="Transliteración (opcional)" class="w-full px-3 py-2 rounded-xl bg-white border border-gray-200 text-xs font-semibold" />` : ''}
+                  <input name="lang_${code}_example" value="${escapeHtml(entry.example || '')}" placeholder="Oración de ejemplo (opcional)" class="w-full px-3 py-1.5 rounded-xl bg-white/80 border border-gray-200 text-[11px] font-semibold" />
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-flamingo text-white font-display font-bold text-sm shadow-soft active:scale-95 transition">
+            ${isEdit ? 'Guardar cambios' : 'Guardar en mi banco'}
+          </button>
+        </form>
+      `;
+
+      document.getElementById('form-modal').classList.remove('hidden');
+    }
+
+    function handleSaveForm(e, existingId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const existing = existingId ? state.concepts.find(c => c.id === existingId) : null;
+      const entries = existing ? structuredClone(existing.entries || {}) : {};
+
+      LANG_ORDER.forEach(code => {
+        const text = (fd.get(`lang_${code}_text`) || '').trim();
+        const example = (fd.get(`lang_${code}_example`) || '').trim();
+        if (text) {
+          entries[code] = {
+            ...(entries[code] || {}),
+            text,
+            example
+          };
+          if (code === 'sr') entries[code].cyrillic = (fd.get('lang_sr_cyrillic') || '').trim();
+          if (code === 'ru') entries[code].translit = (fd.get('lang_ru_translit') || '').trim();
+        } else {
+          delete entries[code];
+        }
+      });
+
+      const payload = {
+        id: existingId || ('c-' + Date.now()),
+        type: fd.get('type'),
+        meaning: (fd.get('meaning') || '').trim(),
+        note: (fd.get('note') || '').trim(),
+        falseFriend: (fd.get('falseFriend') || '').trim(),
+        tags: existing?.tags || [],
+        entries,
+        createdAt: existing?.createdAt || Date.now()
+      };
+
+      if (existingId) {
+        state.concepts = state.concepts.map(c => c.id === existingId ? payload : c);
+        showToast('Concepto actualizado ✨', 'success');
+      } else {
+        state.concepts.unshift(payload);
+        showToast('¡Guardado en tu banco! ✨', 'success');
+      }
+
+      saveConcepts(true);
+      closeFormModal();
+      render();
+    }
+
+    /* ============================================================
+       3. VISTA: ESCANEAR CAPTURA (OCR SIMULADO SIN GUARDAR FOTO)
+    ============================================================ */
+    function renderScan() {
+      return `
+        <div class="space-y-4 view-enter">
+          <div class="bg-white rounded-3xl p-4 shadow-soft border border-mint-soft">
+            <h2 class="font-display font-bold text-lg text-eerie">📸 Escanear captura</h2>
+            <p class="text-xs font-semibold text-gray-600 mt-1 leading-relaxed">
+              Sube una captura de Duolingo o Instagram. La imagen se procesa temporalmente para extraer el texto y <strong class="text-mint">NO se guarda</strong> en la app ni ocupa espacio.
+            </p>
+          </div>
+
+          <!-- Selector de archivo -->
+          <div class="space-y-2.5">
+            <label class="cursor-pointer block w-full py-6 px-4 rounded-3xl border-2 border-dashed border-flamingo-light bg-flamingo-soft/50 text-center active:scale-[0.99] transition">
+              <input type="file" accept="image/*" class="hidden" onchange="handleScanFile(event)" />
+              <span class="text-3xl block mb-1">🖼️</span>
+              <span class="font-display font-bold text-sm text-eerie block">Seleccionar foto de mi galería</span>
+              <span class="text-[11px] font-semibold text-gray-500">PNG, JPG o captura de pantalla</span>
+            </label>
+
+            <button onclick="loadSampleScan()" class="w-full py-3 rounded-2xl bg-white border border-mint text-mint font-display font-bold text-xs shadow-soft active:scale-95 transition">
+              ✨ Probar con captura de ejemplo (Duolingo / Instagram)
+            </button>
+          </div>
+
+          <!-- Vista previa temporal -->
+          ${state.scanPreviewUrl ? `
+            <div class="bg-white rounded-3xl p-3 shadow-soft border border-gray-100 space-y-3">
+              <div class="relative rounded-2xl overflow-hidden bg-gray-100 max-h-56 flex items-center justify-center">
+                ${state.scanPreviewUrl === 'SAMPLE'
+                  ? `<div class="p-6 text-center bg-gradient-to-br from-mint-soft to-slavic-soft w-full">
+                       <p class="text-[10px] font-bold text-gray-500 uppercase">Captura simulada · Duolingo</p>
+                       <p class="font-display text-lg font-bold text-eerie mt-2">🇷🇸 Koliko košta ovo?</p>
+                       <p class="text-xs font-semibold text-gray-600 mt-1">¿Cuánto cuesta esto?</p>
+                     </div>`
+                  : `<img src="${state.scanPreviewUrl}" alt="Vista previa temporal" class="w-full max-h-56 object-contain" />`
+                }
+                ${state.scanExtracting ? `<div class="scanner-line"></div>` : ''}
+              </div>
+
+              <div class="flex gap-2">
+                <button onclick="runExtraction()" ${state.scanExtracting ? 'disabled' : ''} class="flex-1 py-2.5 rounded-2xl bg-mint text-white font-display font-bold text-sm active:scale-95 transition">
+                  ${state.scanExtracting ? 'Leyendo texto...' : 'Extraer texto'}
+                </button>
+                <button onclick="clearScan()" class="px-4 py-2.5 rounded-2xl bg-gray-100 text-gray-600 font-bold text-xs">Descartar</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Formulario editable de resultado OCR -->
+          ${state.scanDraft ? `
+            <form onsubmit="saveScanDraft(event)" class="bg-white rounded-3xl p-4 shadow-soft border border-flamingo-soft space-y-3 view-enter">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-sm text-eerie">✅ Texto extraído (editable)</h3>
+                <span class="px-2 py-0.5 rounded-full bg-mint-soft text-mint text-[10px] font-bold">Imagen descartada al guardar</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Idioma detectado</label>
+                  <select name="lang" class="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-semibold">
+                    ${LANG_ORDER.map(code => `<option value="${code}" ${state.scanDraft.lang===code?'selected':''}>${LANGUAGES[code].flag} ${LANGUAGES[code].name}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Tipo</label>
+                  <select name="type" class="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-semibold">
+                    <option value="phrase" ${state.scanDraft.type==='phrase'?'selected':''}>💬 Frase</option>
+                    <option value="vocab" ${state.scanDraft.type==='vocab'?'selected':''}>📘 Vocabulario</option>
+                    <option value="verb" ${state.scanDraft.type==='verb'?'selected':''}>⚡ Verbo</option>
+                    <option value="rule" ${state.scanDraft.type==='rule'?'selected':''}>📌 Regla / Tip</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600 mb-1">Frase / Palabra extraída *</label>
+                <input name="text" required value="${escapeHtml(state.scanDraft.text)}" class="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600 mb-1">Significado en español *</label>
+                <input name="meaning" required value="${escapeHtml(state.scanDraft.meaning)}" class="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600 mb-1">Nota o regla gramatical</label>
+                <textarea name="note" rows="2" class="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-semibold">${escapeHtml(state.scanDraft.note)}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-sun mb-1">Alerta de falso amigo (opcional)</label>
+                <input name="falseFriend" value="${escapeHtml(state.scanDraft.falseFriend)}" placeholder="Si aplica, anota aquí la trampa..." class="w-full px-3 py-2 rounded-xl bg-sun-soft/60 border border-sun/30 text-xs font-semibold" />
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-2xl bg-flamingo text-white font-display font-bold text-sm shadow-soft active:scale-95 transition">
+                Guardar en mi banco (sin la imagen)
+              </button>
+            </form>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function handleScanFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (state.scanPreviewUrl && state.scanPreviewUrl !== 'SAMPLE') {
+        URL.revokeObjectURL(state.scanPreviewUrl);
+      }
+      state.scanPreviewUrl = URL.createObjectURL(file);
+      state.scanDraft = null;
+      render();
+    }
+
+    function loadSampleScan() {
+      state.scanPreviewUrl = 'SAMPLE';
+      state.scanDraft = null;
+      render();
+    }
+
+    function runExtraction() {
+      state.scanExtracting = true;
+      render();
+      setTimeout(() => {
+        state.scanExtracting = false;
+        state.scanDraft = {
+          lang: 'sr',
+          type: 'phrase',
+          text: 'Koliko košta ovo?',
+          meaning: '¿Cuánto cuesta esto?',
+          note: 'Extraído de captura de ejemplo. "Koliko" = cuánto. Útil en tiendas y mercados.',
+          falseFriend: ''
+        };
+        render();
+        showToast('¡Texto extraído correctamente!', 'success');
+      }, 1100);
+    }
+
+    function clearScan() {
+      if (state.scanPreviewUrl && state.scanPreviewUrl !== 'SAMPLE') {
+        URL.revokeObjectURL(state.scanPreviewUrl);
+      }
+      state.scanPreviewUrl = null;
+      state.scanDraft = null;
+      state.scanExtracting = false;
+      render();
+    }
+
+    function saveScanDraft(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const lang = fd.get('lang');
+      const newConcept = {
+        id: 'c-scan-' + Date.now(),
+        type: fd.get('type'),
+        meaning: (fd.get('meaning') || '').trim(),
+        note: (fd.get('note') || '').trim(),
+        falseFriend: (fd.get('falseFriend') || '').trim(),
+        tags: ['captura'],
+        entries: {
+          [lang]: {
+            text: (fd.get('text') || '').trim()
+          }
+        },
+        createdAt: Date.now()
+      };
+      state.concepts.unshift(newConcept);
+      saveConcepts(true);
+      clearScan();
+      showToast('Texto guardado y foto descartada ✨', 'success');
+    }
+
+    /* ============================================================
+       4. VISTA: MODO REPASO (Flashcards + Constructor de oraciones)
+    ============================================================ */
+    function renderReview() {
+      const activeLangs = getActiveLanguages();
+      return `
+        <div class="space-y-4 view-enter">
+          <!-- Switch modo -->
+          <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-2xl">
+            <button onclick="state.reviewMode='flashcards'; state.flashFlipped=false; render()" class="py-2 rounded-xl font-display font-bold text-xs transition ${state.reviewMode==='flashcards' ? 'bg-white text-flamingo shadow-sm' : 'text-gray-500'}">
+              🃏 Flashcards
+            </button>
+            <button onclick="initBuilder(); state.reviewMode='builder'; render()" class="py-2 rounded-xl font-display font-bold text-xs transition ${state.reviewMode==='builder' ? 'bg-white text-mint shadow-sm' : 'text-gray-500'}">
+              🧩 Constructor
+            </button>
+          </div>
+
+          <!-- Selector de idioma -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${activeLangs.map(code => {
+              const lang = LANGUAGES[code];
+              return `
+                <button onclick="state.reviewLang='${code}'; state.flashIndex=0; state.flashFlipped=false; initBuilder(); render()" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition ${
+                  state.reviewLang === code ? 'bg-eerie text-white' : 'bg-white text-gray-600 border border-gray-200'
+                }">${lang.flag} ${lang.name}</button>
+              `;
+            }).join('')}
+          </div>
+
+          ${state.reviewMode === 'flashcards' ? renderFlashcards() : renderBuilder()}
+        </div>
+      `;
+    }
+
+    function renderFlashcards() {
+      const pool = state.concepts.filter(c => c.entries?.[state.reviewLang]?.text);
+      if (!pool.length) {
+        return `<div class="bg-white rounded-3xl p-8 text-center shadow-soft"><p class="text-sm font-bold text-gray-500">Aún no tienes tarjetas en ${LANGUAGES[state.reviewLang].name}.</p></div>`;
+      }
+      const idx = state.flashIndex % pool.length;
+      const c = pool[idx];
+      const entry = c.entries[state.reviewLang];
+      const fam = FAMILIES[LANGUAGES[state.reviewLang].family];
+
+      const frontText = state.reviewLang === 'sr' && state.reviewScript === 'cyrillic' && entry.cyrillic
+        ? entry.cyrillic
+        : entry.text;
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold text-gray-500 px-1">
+            <span>Tarjeta ${idx + 1} de ${pool.length}</span>
+            ${state.reviewLang === 'sr' ? `
+              <button onclick="state.reviewScript = state.reviewScript==='latin'?'cyrillic':'latin'; render()" class="px-2.5 py-1 rounded-full bg-slavic-soft text-slavic">
+                ${state.reviewScript === 'latin' ? 'Ver Cirílico' : 'Ver Latino'}
+              </button>
+            ` : `<span>${fam.short}</span>`}
+          </div>
+
+          <div class="flip-perspective cursor-pointer" onclick="state.flashFlipped = !state.flashFlipped; render()">
+            <div class="flip-inner min-h-[250px] ${state.flashFlipped ? 'is-flipped' : ''}">
+              <!-- Frente -->
+              <div class="flip-face bg-white rounded-3xl p-6 shadow-soft border-2 ${fam.borderClass} min-h-[250px] flex flex-col items-center justify-center text-center">
+                <span class="px-3 py-1 rounded-full ${fam.badgeClass} text-[11px] font-bold mb-4">${LANGUAGES[state.reviewLang].flag} ${LANGUAGES[state.reviewLang].name}</span>
+                <p class="font-display text-2xl font-bold text-eerie">${escapeHtml(frontText)}</p>
+                <p class="text-[11px] font-semibold text-gray-400 mt-5">Toca la tarjeta para girar ↻</p>
+              </div>
+              <!-- Reverso -->
+              <div class="flip-face flip-back bg-gradient-to-br from-flamingo-soft to-mint-soft rounded-3xl p-6 shadow-soft border-2 border-flamingo-light min-h-[250px] flex flex-col items-center justify-center text-center">
+                <p class="text-[11px] font-bold text-flamingo uppercase tracking-wider mb-1">Significado</p>
+                <p class="font-display text-xl font-bold text-eerie">${escapeHtml(c.meaning)}</p>
+                ${entry.example ? `<p class="text-xs font-semibold text-gray-700 mt-3 bg-white/80 rounded-xl px-3 py-2">“${escapeHtml(entry.example)}”</p>` : ''}
+                ${c.falseFriend ? `<p class="text-[11px] font-bold text-sun mt-3">⚠️ ${escapeHtml(c.falseFriend)}</p>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="state.flashIndex = (${idx} - 1 + ${pool.length}) % ${pool.length}; state.flashFlipped=false; render()" class="flex-1 py-3 rounded-2xl bg-white border border-gray-200 font-display font-bold text-sm text-gray-700">← Anterior</button>
+            <button onclick="state.flashIndex = (${idx} + 1) % ${pool.length}; state.flashFlipped=false; render()" class="flex-1 py-3 rounded-2xl bg-flamingo text-white font-display font-bold text-sm shadow-soft">Siguiente →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function getBuilderPhrases() {
+      return state.concepts.filter(c => {
+        const text = c.entries?.[state.reviewLang]?.text || '';
+        return c.type === 'phrase' && text.split(/\s+/).length >= 3;
+      });
+    }
+
+    function initBuilder() {
+      const phrases = getBuilderPhrases();
+      if (!phrases.length) {
+        state.builderPool = [];
+        state.builderSelected = [];
+        state.builderResult = null;
+        return;
+      }
+      const p = phrases[state.builderIndex % phrases.length];
+      const words = p.entries[state.reviewLang].text.replace(/[¿?¡!]/g, '').trim().split(/\s+/);
+      state.builderPool = words.map((w, i) => ({ id: i, text: w })).sort(() => Math.random() - 0.5);
+      state.builderSelected = [];
+      state.builderResult = null;
+    }
+
+    function renderBuilder() {
+      const phrases = getBuilderPhrases();
+      if (!phrases.length) {
+        return `<div class="bg-white rounded-3xl p-8 text-center shadow-soft"><p class="text-sm font-bold text-gray-500">Agrega una frase de al menos 3 palabras en ${LANGUAGES[state.reviewLang].name} para practicar.</p></div>`;
+      }
+      const p = phrases[state.builderIndex % phrases.length];
+      if (!state.builderPool.length && !state.builderSelected.length) initBuilder();
+
+      return `
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-mint-soft space-y-4">
+          <div class="text-center">
+            <span class="px-2.5 py-0.5 rounded-full bg-mint-soft text-mint text-[10px] font-bold">Ordena la oración en ${LANGUAGES[state.reviewLang].name}</span>
+            <p class="font-display font-bold text-lg text-eerie mt-2">${escapeHtml(p.meaning)}</p>
+          </div>
+
+          <!-- Zona de respuesta -->
+          <div class="min-h-[68px] p-3 rounded-2xl bg-gray-50 border-2 border-dashed ${state.builderResult==='ok'?'border-mint bg-mint-soft/40':state.builderResult==='err'?'border-sun bg-sun-soft/40':'border-gray-200'} flex flex-wrap gap-2 items-center">
+            ${state.builderSelected.length
+              ? state.builderSelected.map((w, idx) => `
+                  <button onclick="removeBuilderWord(${idx})" class="px-3 py-1.5 rounded-xl bg-eerie text-white text-xs font-bold shadow-sm">${escapeHtml(w.text)}</button>
+                `).join('')
+              : `<span class="text-xs font-semibold text-gray-400">Toca los bloques en orden...</span>`
+            }
+          </div>
+
+          <!-- Banco de bloques -->
+          <div class="flex flex-wrap gap-2 justify-center">
+            ${state.builderPool.map(w => `
+              <button onclick="pickBuilderWord(${w.id})" class="px-3.5 py-2 rounded-xl bg-flamingo-soft text-flamingo font-bold text-xs shadow-sm active:scale-95 transition">${escapeHtml(w.text)}</button>
+            `).join('')}
+          </div>
+
+          ${state.builderResult === 'ok' ? `
+            <div class="rounded-2xl bg-mint-soft text-mint p-3 text-center text-xs font-bold">
+              🎉 ¡Excelente! Oración correcta.
+            </div>
+          ` : state.builderResult === 'err' ? `
+            <div class="rounded-2xl bg-sun-soft text-sun p-3 text-center text-xs font-bold">
+              💪 Casi. Intenta cambiar el orden de los bloques.
+            </div>
+          ` : ''}
+
+          <div class="flex gap-2">
+            <button onclick="checkBuilderAnswer()" class="flex-1 py-3 rounded-2xl bg-mint text-white font-display font-bold text-sm">Comprobar</button>
+            <button onclick="state.builderIndex++; initBuilder(); render()" class="px-4 py-3 rounded-2xl bg-gray-100 text-gray-600 font-bold text-xs">Otra →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickBuilderWord(id) {
+      const idx = state.builderPool.findIndex(w => w.id === id);
+      if (idx === -1) return;
+      state.builderSelected.push(state.builderPool[idx]);
+      state.builderPool.splice(idx, 1);
+      state.builderResult = null;
+      render();
+    }
+
+    function removeBuilderWord(idx) {
+      const [item] = state.builderSelected.splice(idx, 1);
+      if (item) state.builderPool.push(item);
+      state.builderResult = null;
+      render();
+    }
+
+    function checkBuilderAnswer() {
+      const phrases = getBuilderPhrases();
+      if (!phrases.length) return;
+      const p = phrases[state.builderIndex % phrases.length];
+      const target = p.entries[state.reviewLang].text.replace(/[¿?¡!]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
+      const attempt = state.builderSelected.map(w => w.text).join(' ').trim().toLowerCase();
+      state.builderResult = target === attempt ? 'ok' : 'err';
+      render();
+    }
+
+    /* ============================================================
+       5. VISTA: AJUSTES Y RESPALDO
+    ============================================================ */
+    function renderSettings() {
+      return `
+        <div class="space-y-4 view-enter">
+          <div class="bg-white rounded-3xl p-4 shadow-soft border border-gray-100 space-y-3">
+            <h2 class="font-display font-bold text-base text-eerie">💾 Respaldo de datos</h2>
+            <p class="text-xs font-semibold text-gray-500">Tu banco se guarda automáticamente en este dispositivo. Exporta un archivo JSON para tener copia en Drive.</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="exportBackup()" class="py-3 rounded-2xl bg-mint text-white font-display font-bold text-xs shadow-sm active:scale-95 transition">
+                ⬇ Exportar JSON
+              </button>
+              <label class="cursor-pointer py-3 rounded-2xl bg-flamingo-soft text-flamingo font-display font-bold text-xs text-center active:scale-95 transition">
+                ⬆ Importar JSON
+                <input type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Preferencias de idiomas -->
+          <div class="bg-white rounded-3xl p-4 shadow-soft border border-gray-100 space-y-3">
+            <h2 class="font-display font-bold text-base text-eerie">🌍 Idiomas visibles</h2>
+            <div class="space-y-2">
+              ${LANG_ORDER.map(code => {
+                const lang = LANGUAGES[code];
+                const checked = state.prefs.visibleLanguages[code] !== false;
+                return `
+                  <label class="flex items-center justify-between px-3 py-2 rounded-2xl bg-gray-50 cursor-pointer">
+                    <span class="text-xs font-bold text-eerie">${lang.flag} ${lang.name}</span>
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleLangPref('${code}', this.checked)" class="w-4 h-4 accent-flamingo" />
+                  </label>
+                `;
+              }).join('')}
+            </div>
+
+            <label class="flex items-center justify-between px-3 py-2 rounded-2xl bg-slavic-soft/70 cursor-pointer mt-2">
+              <span class="text-xs font-bold text-slavic">Mostrar transliteración en ruso</span>
+              <input type="checkbox" ${state.prefs.showRussianTranslit ? 'checked' : ''} onchange="state.prefs.showRussianTranslit = this.checked; savePrefs(); showToast('Preferencia guardada')" class="w-4 h-4 accent-slavic" />
+            </label>
+          </div>
+
+          <!-- Reiniciar datos -->
+          <div class="bg-white rounded-3xl p-4 shadow-soft border border-gray-100">
+            <button onclick="confirmReset()" class="w-full py-3 rounded-2xl bg-gray-100 text-red-500 font-display font-bold text-xs">
+              Reiniciar a datos de ejemplo
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleLangPref(code, isChecked) {
+      state.prefs.visibleLanguages[code] = isChecked;
+      savePrefs();
+      showToast('Vista de idiomas actualizada');
+    }
+
+    function exportBackup() {
+      const payload = {
+        app: 'Polyglot Hub',
+        exportedAt: new Date().toISOString(),
+        concepts: state.concepts,
+        prefs: state.prefs
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `polyglot-hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      state.dirtySinceBackup = false;
+      localStorage.setItem(BACKUP_KEY, 'false');
+      render();
+      showToast('Respaldo JSON descargado 💾', 'success');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.concepts)) {
+            state.concepts = data.concepts;
+            if (data.prefs) {
+              state.prefs = { ...DEFAULT_PREFS, ...data.prefs };
+              savePrefs();
+            }
+            saveConcepts(false);
+            render();
+            showToast('¡Respaldo importado con éxito!', 'success');
+          } else {
+            showToast('El archivo JSON no tiene el formato válido', 'warn');
+          }
+        } catch (err) {
+          showToast('Error al leer el archivo JSON', 'warn');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmReset() {
+      openConfirm(
+        'Reiniciar datos',
+        'Esto reemplazará tu banco actual con los 5 conceptos de ejemplo iniciales.',
+        () => {
+          state.concepts = structuredClone(DEFAULT_CONCEPTS);
+          saveConcepts(false);
+          state.dirtySinceBackup = false;
+          localStorage.setItem(BACKUP_KEY, 'false');
+          render();
+          showToast('Datos restaurados a ejemplo');
+        }
+      );
+    }
+
+    /* ============================================================
+       INICIALIZACIÓN
+    ============================================================ */
+    loadState();
+    updateNavUI();
+    render();
+  </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(() => console.log('Polyglot Hub lista sin conexión'))
+        .catch((err) => console.log('Error SW:', err));
+    });
+  }
+</script>
+</body>
+</html>
