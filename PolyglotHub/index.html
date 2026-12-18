@@ -81,23 +81,7 @@
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
-    }
 
-    /* Animación de escáner OCR */
-    @keyframes scanLine {
-      0% { top: 8%; opacity: 0.9; }
-      50% { top: 88%; opacity: 1; }
-      100% { top: 8%; opacity: 0.9; }
-    }
-    .scanner-line {
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, #2EC4B6, #FF79AC, #2EC4B6, transparent);
-      border-radius: 999px;
-      box-shadow: 0 0 12px rgba(46, 196, 182, 0.8);
-      animation: scanLine 1.8s ease-in-out infinite;
     }
 
     /* Flashcard 3D */
@@ -165,9 +149,9 @@
     <!-- CONTENEDOR PRINCIPAL DE VISTAS -->
     <main id="app-content" class="px-4 pt-4 pb-6"></main>
 
-    <!-- NAVEGACIÓN INFERIOR FIJA (5 PESTAÑAS) -->
+    <!-- NAVEGACIÓN INFERIOR FIJA (4 PESTAÑAS) -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-white/95 backdrop-blur-md border-t border-flamingo-soft shadow-nav px-2 py-2">
-      <div class="grid grid-cols-5 gap-1">
+      <div class="grid grid-cols-4 gap-1">
         <button data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -180,16 +164,6 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
           </svg>
           <span class="text-[10px] font-bold mt-0.5">Banco</span>
-        </button>
-
-        <button data-tab="scan" onclick="switchTab('scan')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
-          <div class="w-9 h-9 -mt-4 rounded-2xl bg-gradient-to-br from-flamingo to-sun text-white flex items-center justify-center shadow-md border-2 border-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2l1.2-1.8A2 2 0 019.9 4h4.2a2 2 0 011.7 1.2L17 7h2a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-              <circle cx="12" cy="13" r="3" />
-            </svg>
-          </div>
-          <span class="text-[10px] font-bold mt-0.5">Escanear</span>
         </button>
 
         <button data-tab="review" onclick="switchTab('review')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
@@ -1722,65 +1696,6 @@
     updateNavUI();
     render();
   </script>
-<script>
-  const OCR_LANGS = {
-    srp: 'srp',
-    'srp-latn': 'srp_latn',
-    rus: 'rus',
-    ita: 'ita',
-    fra: 'fra',
-    por: 'por',
-    eng: 'eng',
-    deu: 'deu'
-  };
-
-  async function leerCapturaConOCR(file, langCode = 'eng', onStatus = () => {}) {
-    if (!file) return '';
-    if (typeof Tesseract === 'undefined') {
-      throw new Error('No se cargó el lector OCR. Revisa tu conexión la primera vez.');
-    }
-    const tessLang = OCR_LANGS[langCode] || langCode;
-    const { data } = await Tesseract.recognize(file, tessLang, {
-      logger: (m) => {
-        if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-          onStatus(`Leyendo texto... ${Math.round(m.progress * 100)}%`);
-        } else if (m.status) {
-          onStatus(`Preparando idioma (${tessLang})...`);
-        }
-      }
-    });
-    return (data.text || '').replace(/\n{3,}/g, '\n\n').trim();
-  }
-
-  function conectarEscanerOCR() {
-    const fileInput = document.querySelector('#ocrFileInput, input[type="file"][accept*="image"]');
-    const langSelect = document.querySelector('#ocrLangSelect, select[data-ocr-lang]');
-    const textTarget = document.querySelector('#ocrResultText, #scanText, textarea[data-ocr-target]');
-    const statusEl = document.querySelector('#ocrStatus, [data-ocr-status]');
-    if (!fileInput || !textTarget) return;
-
-    fileInput.addEventListener('change', async (event) => {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const langCode = langSelect ? langSelect.value : 'eng';
-      try {
-        if (statusEl) statusEl.textContent = 'Descargando paquete de idioma...';
-        const texto = await leerCapturaConOCR(file, langCode, (msg) => {
-          if (statusEl) statusEl.textContent = msg;
-        });
-        textTarget.value = texto;
-        textTarget.dispatchEvent(new Event('input', { bubbles: true }));
-        if (statusEl) statusEl.textContent = 'Listo: revisa el texto antes de guardar.';
-      } catch (err) {
-        if (statusEl) statusEl.textContent = err.message || 'No se pudo leer la captura.';
-      } finally {
-        event.target.value = '';
-      }
-    });
-  }
-
-  window.addEventListener('DOMContentLoaded', conectarEscanerOCR);
-</script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
