@@ -506,7 +506,143 @@
           }
         },
         createdAt: Date.now() - 3600000 * 5
-      }
+      },
+{
+    id: 'adv-freq-01',
+    type: 'vocab',
+    meaning: 'Siempre (100 %)',
+    tags: ['adverbios', 'frecuencia', '100%'],
+    note: 'Máxima frecuencia. En inglés suele ir antes del verbo principal (tras to be); en alemán el verbo conjugado manda en posición 2; en ruso y serbio es natural antes del verbo.',
+    falseFriend: '',
+    entries: {
+      sr: { text: 'uvek', cyrillic: 'увек', example: 'Uvek pijem kafu ujutru.' },
+      ru: { text: 'всегда', translit: 'vsegdá', example: 'Я всегда пью кофе утром.' },
+      it: { text: 'sempre', example: 'Bevo sempre il caffè la mattina.' },
+      fr: { text: 'toujours', example: 'Je bois toujours du café le matin.' },
+      pt: { text: 'sempre', example: 'Sempre tomo café de manhã.' },
+      en: { text: 'always', example: 'I always drink coffee in the morning.' },
+      de: { text: 'immer', example: 'Ich trinke morgens immer Kaffee.' }
+    }
+  },
+  {
+    id: 'adv-freq-02',
+    type: 'vocab',
+    meaning: 'Casi siempre (~90 %)',
+    tags: ['adverbios', 'frecuencia', '90%'],
+    note: 'Frecuencia muy alta. En alemán respeta el verbo en posición 2; en ruso y serbio suena natural justo antes del verbo.',
+    falseFriend: '',
+    entries: {
+      sr: { text: 'skoro uvek', cyrillic: 'скоро увек', example: 'Skoro uvek stižem rano.' },
+      ru: { text: 'почти всегда', translit: 'pochtí vsegdá', example: 'Я почти всегда прихожу рано.' },
+      it: { text: 'quasi sempre', example: 'Arrivo quasi sempre presto.' },
+      fr: { text: 'presque toujours', example: "J'arrive presque toujours tôt." },
+      pt: { text: 'quase sempre', example: 'Quase sempre chego cedo.' },
+      en: { text: 'almost always', example: 'I almost always arrive early.' },
+      de: { text: 'fast immer', example: 'Ich komme fast immer früh an.' }
+    }
+  },
+  {
+    id: 'adv-freq-03',
+    type: 'vocab',
+    meaning: 'Normalmente / por lo general (~80 %)',
+    tags: ['adverbios', 'frecuencia', '80%'],
+    note: 'Frecuencia habitual. En alemán, si inicia con Normalerweise, el verbo sigue en posición 2.',
+    falseFriend: '',
+    entries: {
+      sr: { text: 'obično', cyrillic: 'обично', example: 'Obično radim od kuće.' },
+      ru: { text: 'обычно', translit: 'obýchno', example: 'Обычно я работаю из дома.' },
+      it: { text: 'di solito / normalmente', example: 'Di solito lavoro da casa.' },
+      fr: { text: "d'habitude / généralement", example: "D'habitude, je travaille de chez moi." },
+      pt: { text: 'normalmente / geralmente', example: 'Normalmente trabalho de casa.' },
+      en: { text: 'usually / normally', example: 'I usually work from home.' },
+      de: { text: 'normalerweise / meistens', example: 'Normalerweise arbeite ich von zu Hause aus.' }
+    }
+  },
+  {
+    id: 'adv-freq-04',
+    type: 'vocab',
+    meaning: 'A menudo / frecuentemente (~70 %)',
+    tags: ['adverbios', 'frecuencia', '70%'],
+    note: 'Frecuencia frecuente. En alemán suele acomodarse tras el verbo o tras el objeto.',
+    falseFriend: '',
+    entries: {
+      sr: { text: 'često', cyrillic: 'често', example: 'Često čitam knjige.' },
+      ru: { text: 'часто', translit: 'chásto', example: 'Я часто читаю книги.' },
+      it: { text: 'spesso / frequentemente', example: 'Leggo spesso dei libri.' },
+      fr: { text: 'souvent / fréquemment', example: 'Je lis souvent des livres.' },
+      pt: { text: 'frequentemente / muitas vezes', example: 'Frequentemente leio livros.' },
+      en: { text: 'often / frequently', example: 'I often read books.' },
+      de: { text: 'oft / häufig', example: 'Ich lese oft Bücher.' }
+    }
+  },
+  {
+    id: 'adv-freq-05',
+    type: 'vocab',
+    meaning: 'A veces (~50 %)',
+    tags: ['adverbios', 'frecuencia', '50%'],
+    note: 'Frecuencia media. En alemán, si empieza con Manchmal, mantiene el verbo en posición 2.',
+    falseFriend: '',
+    entries: {
+      sr: { text: 'ponekad', cyrillic: 'понекад', example: 'Ponekad izlazim na večeru.' },
+      ru: { text: 'иногда', translit: 'inogdá', example: 'Иногда я хожу ужинать.' },
+      it: { text: 'a volte / talvolta', example: 'A volte esco a cena.' },
+      fr: { text: 'parfois / quelquefois', example: 'Parfois, je sors dîner.' },
+      pt: { text: 'às vezes', example: 'Às vezes saio para jantar.' },
+      en: { text: 'sometimes', example: 'I sometimes go out for dinner.' },
+      de: { text: 'manchmal', example: 'Manchmal gehe ich zum Abendessen aus.' }
+    }
+  },
+  {
+    id: 'adv-freq-06',
+    type: 'vocab',
+    meaning: 'De vez en cuando (~30 %)',
+    tags: ['adverbios', 'frecuencia', '30%'],
+    note: 'Frecuencia ocasional. En inglés once in a while suele ir al final; en alemán Ab und zu al inicio empuja el verbo a posición 2.',
+    falseFriend: '',
+    entries: {
+      sr: { text: 's vremena na vreme', cyrillic: 'с времена на време', example: 'S vremena na vreme posećujem muzej.' },
+      ru: { text: 'время от времени', translit: 'vrémiya ot vrémeni', example: 'Время от времени я хожу в музей.' },
+      it: { text: 'ogni tanto', example: 'Ogni tanto visito il museo.' },
+      fr: { text: 'de temps en temps', example: 'De temps en temps, je visite le musée.' },
+      pt: { text: 'de vez em quando', example: 'De vez em quando visito o museu.' },
+      en: { text: 'once in a while', example: 'I visit the museum once in a while.' },
+      de: { text: 'ab und zu', example: 'Ab und zu besuche ich das Museum.' }
+    }
+  },
+  {
+    id: 'adv-freq-07',
+    type: 'vocab',
+    meaning: 'Rara vez / casi nunca (~15–20 %)',
+    tags: ['adverbios', 'frecuencia', '15-20%'],
+    note: 'Frecuencia baja. En alemán selten suele ir tras el verbo conjugado; en eslavo antes del verbo.',
+    falseFriend: '',
+    entries: {
+      sr: { text: 'retko', cyrillic: 'ретко', example: 'Retko zaboravljam ključeve.' },
+      ru: { text: 'редко', translit: 'rédko', example: 'Я редко забываю ключи.' },
+      it: { text: 'raramente / quasi mai', example: 'Raramente dimentico le chiavi.' },
+      fr: { text: 'rarement / presque jamais', example: "J'oublie rarement mes clés." },
+      pt: { text: 'raramente / quase nunca', example: 'Raramente esqueço as chaves.' },
+      en: { text: 'rarely / hardly ever', example: 'I rarely forget my keys.' },
+      de: { text: 'selten / kaum', example: 'Ich vergesse selten meine Schlüssel.' }
+    }
+  },
+  {
+    id: 'adv-freq-08',
+    type: 'vocab',
+    meaning: 'Nunca (0 %)',
+    tags: ['adverbios', 'frecuencia', '0%', 'negación'],
+    note: 'En francés jamais necesita ne en registro formal/escrito (o va solo en Jamais !); en italiano mai pide negación con el verbo; en ruso y serbio la doble negación es la norma.',
+    falseFriend: 'jamais / mai',
+    entries: {
+      sr: { text: 'nikad', cyrillic: 'никад', example: 'Nikad ne jedem hladnu supu.' },
+      ru: { text: 'никогда', translit: 'nikogdá', example: 'Я никогда не ем холодный суп.' },
+      it: { text: 'mai', example: 'Non mangio mai la zuppa fredda.' },
+      fr: { text: 'jamais', example: 'Je ne mange jamais de soupe froide.' },
+      pt: { text: 'nunca / jamais', example: 'Nunca como sopa fria.' },
+      en: { text: 'never', example: 'I never eat cold soup.' },
+      de: { text: 'nie / niemals', example: 'Ich esse nie kalte Suppe.' }
+    }
+  }
     ];
 
     const DEFAULT_PREFS = {
